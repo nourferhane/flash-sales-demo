@@ -74,6 +74,7 @@ void Page(string path, string title, string description, string body)
 var activeSales = dates.Where(Active).Reverse().ToArray();
 var cards = string.Join("\n", activeSales.Select(sale => $"""
     <article><h2>{Link(sale.Path, sale.Product.Name)}</h2>
+    <p>Catalogue nº {sale.Id} · {Link(sale.Path, "/" + sale.Path)}</p>
     <p>{E(sale.Product.Description)}</p>
     <p><strong>{Price(sale.Product.Price)}</strong> · Prix fictif</p>
     <p>Fin prévue le {End(sale)}</p></article>
