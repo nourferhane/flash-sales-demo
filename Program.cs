@@ -10,6 +10,9 @@ if (args.Length != 2 || !Uri.TryCreate(args[0].TrimEnd('/') + "/", UriKind.Absol
     return 1;
 }
 
+if (Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" && baseUrl.Scheme == "http")
+    baseUrl = new UriBuilder(baseUrl) { Scheme = "https", Port = -1 }.Uri;
+
 var output = args[1];
 var now = DateTimeOffset.UtcNow;
 var launch = new DateTimeOffset(2026, 11, 29, 9, 0, 0, TimeSpan.Zero);
