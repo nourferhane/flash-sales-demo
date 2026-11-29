@@ -22,12 +22,11 @@ var products = JsonSerializer.Deserialize<Product[]>(File.ReadAllText("catalogue
 if (products.Length == 0)
     throw new InvalidDataException("Catalogue vide.");
 
-const string category = "vestes-homme/";
 var dates = new List<Sale>();
 for (var start = launch; start <= now; start = start.AddDays(1))
 {
     var day = (start - launch).Days;
-    dates.Add(new Sale(start, products[day % products.Length]));
+    dates.Add(new Sale(899535 + day, start, products[day % products.Length]));
 }
 
 string Url(string path) => new Uri(baseUrl, path).AbsoluteUri;
@@ -62,7 +61,7 @@ void Page(string path, string title, string description, string body)
           <link rel="stylesheet" href="{E(Url("style.css"))}">
         </head>
         <body>
-          <header><nav aria-label="Navigation">{Link("", "Ventes Flash Démo")} {Link(category, "Vestes homme")}</nav></header>
+          <header><nav aria-label="Navigation">{Link("", "Ventes Flash Démo")}</nav></header>
           <main><p class="notice">Démonstration · Offres fictives · Aucun achat</p>
           <h1>{E(title)}</h1>
           {body}
@@ -72,9 +71,6 @@ void Page(string path, string title, string description, string body)
         """);
 }
 
-Page("", "Ventes flash de vestes d’hiver", "Catalogue de démonstration de ventes de vestes homme.",
-    $"<p>Une vente fictive ouvre chaque jour pour 72 heures.</p><p>{Link(category, "Voir les ventes de vestes homme")}</p>");
-
 var activeSales = dates.Where(Active).Reverse().ToArray();
 var cards = string.Join("\n", activeSales.Select(sale => $"""
     <article><h2>{Link(sale.Path, sale.Product.Name)}</h2>
@@ -82,7 +78,7 @@ var cards = string.Join("\n", activeSales.Select(sale => $"""
     <p><strong>{Price(sale.Product.Price)}</strong> · Prix fictif</p>
     <p>Fin prévue le {End(sale)}</p></article>
     """));
-Page(category, "Vestes et manteaux homme", "Ventes fictives de vestes et manteaux d’hiver pour homme.",
+Page("", "Ventes flash de vestes d’hiver", "Ventes fictives de vestes et manteaux d’hiver pour homme.",
     activeSales.Length > 0 ? $"<div class=\"grid\">{cards}</div>" : "<p>Aucune vente active.</p>");
 
 foreach (var sale in dates)
@@ -90,11 +86,11 @@ foreach (var sale in dates)
     var status = Active(sale) ? $"Vente fictive en cours · Fin prévue le {End(sale)}" : $"Vente terminée le {End(sale)}";
     var price = Active(sale) ? $"<p><strong>{Price(sale.Product.Price)}</strong> · Prix fictif</p>" : "";
     Page(sale.Path, sale.Product.Name, sale.Product.Description,
-        $"<article><p>{status}</p><p>{E(sale.Product.Description)}</p>{price}</article><p>{Link(category, "Voir les ventes actives")}</p>");
+        $"<article><p>{status}</p><p>{E(sale.Product.Description)}</p>{price}</article><p>{Link("", "Voir les ventes actives")}</p>");
 }
 
 XNamespace sitemap = "http://www.sitemaps.org/schemas/sitemap/0.9";
-var publicPaths = new[] { "", category }.Concat(activeSales.Select(sale => sale.Path));
+var publicPaths = new[] { "" }.Concat(activeSales.Select(sale => sale.Path));
 Write("sitemap.xml", new XDocument(new XElement(sitemap + "urlset",
     publicPaths.Select(path => new XElement(sitemap + "url", new XElement(sitemap + "loc", Url(path)))))).ToString());
 Write("robots.txt", $"User-agent: *\nAllow: /\nSitemap: {Url("sitemap.xml")}\n");
@@ -117,8 +113,8 @@ return 0;
 
 record Product(string Name, decimal Price, string Description);
 
-record Sale(DateTimeOffset Start, Product Product)
+record Sale(int Id, DateTimeOffset Start, Product Product)
 {
     public DateTimeOffset End => Start.AddHours(72);
-    public string Path => $"ventes/{Start:yyyy-MM-dd}/";
+    public string Path => $"gr/catalog/{Id}/";
 }

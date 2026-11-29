@@ -2,7 +2,7 @@
 
 POC public de découverte de ventes fictives par la recherche web. Aucun achat.
 
-Le générateur .NET 10 publie une nouvelle vente à 09 h UTC chaque jour. Chaque vente reste active pendant 72 heures. La catégorie permanente liste les ventes actives et les pages de vente conservent leur URL après expiration.
+Le générateur .NET 10 publie une nouvelle vente à 09 h UTC chaque jour. Chaque vente reste active pendant 72 heures. L’accueil liste les ventes actives. Chaque vente possède une URL stable au format `/gr/catalog/899535/`, avec un identifiant numérique attribué une fois par jour. Les pages restent accessibles après expiration.
 
 ## Exécution locale
 
