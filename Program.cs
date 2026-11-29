@@ -55,13 +55,13 @@ void Page(string path, string title, string description, string body)
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>{E(title)} · Ventes Flash Démo</title>
+          <title>{E(title)} · Zunavio</title>
           <meta name="description" content="{E(description)}">
           <link rel="canonical" href="{E(Url(path))}">
           <link rel="stylesheet" href="{E(Url("style.css"))}">
         </head>
         <body>
-          <header><nav aria-label="Navigation">{Link("", "Ventes Flash Démo")}</nav></header>
+          <header><nav aria-label="Navigation">{Link("", "Zunavio")}</nav></header>
           <main><p class="notice">Démonstration · Offres fictives · Aucun achat</p>
           <h1>{E(title)}</h1>
           {body}
@@ -79,7 +79,8 @@ var cards = string.Join("\n", activeSales.Select(sale => $"""
     <p><strong>{Price(sale.Product.Price)}</strong> · Prix fictif</p>
     <p>Fin prévue le {End(sale)}</p></article>
     """));
-Page("", "Ventes flash de vestes d’hiver", "Ventes fictives de vestes et manteaux d’hiver pour homme.",
+Page("", "Doudounes et parkas homme en vente flash",
+    "Découvrez les ventes flash fictives de doudounes et parkas homme sur Zunavio. Consultez les prix de démonstration, les dates de fin et les catalogues actifs.",
     activeSales.Length > 0 ? $"<div class=\"grid\">{cards}</div>" : "<p>Aucune vente active.</p>");
 
 foreach (var sale in dates)
