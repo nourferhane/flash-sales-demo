@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Doudoune Horizon",
+    "price": 119.9,
+    "description": "Doudoune homme à capuche pour les trajets en ville par temps froid."
+  },
+  {
+    "name": "Parka Boréale",
+    "price": 139.9,
+    "description": "Parka longue homme avec capuche et poignets ajustables."
+  },
+  {
+    "name": "Veste matelassée Ardoise",
+    "price": 89.9,
+    "description": "Veste d’hiver courte pour homme, à porter avec un pull épais."
+  },
+  {
+    "name": "Parka Rive",
+    "price": 129.9,
+    "description": "Parka d’hiver homme avec poches doublées et fermeture sous rabat."
+  }
+]

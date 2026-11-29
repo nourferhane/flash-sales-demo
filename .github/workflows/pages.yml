@@ -1,0 +1,45 @@
+name: Publish flash sales
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Generate site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: dotnet run --project FlashSales.csproj --configuration Release -- "$SITE_URL" _site
+      - name: Check generated pages
+        run: |
+          test -s _site/index.html
+          test -s _site/vestes-homme/index.html
+          test -s _site/sitemap.xml
+          test -s _site/robots.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
